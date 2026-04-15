@@ -1,0 +1,451 @@
+/* --- 1. CORE VARIABLES & RESET --- */
+:root {
+  --primary: #1a237e;
+  --primary-light: #534bae;
+  --accent: #2e7d32;
+  --bg-light: #f4f7f6;
+  --text-dark: #333;
+  --text-muted: #666;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- 2. AUTHENTICATION UI --- */
+.auth-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+}
+
+.auth-card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.brand-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+}
+
+.toggle-text {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.toggle-text span {
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* --- 3. DASHBOARD LAYOUT --- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--primary);
+  color: white;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  background: rgb(59, 59, 208);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 4. INTEGRATED SUMMARY GRID (3 COLUMNS) --- */
+.summary-grid-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  background: var(--white);
+  padding: 20px 10px;
+  border-radius: 12px;
+  border: 1px solid #984281;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.summary-desc {
+  font-size: 0.65rem;
+  color: #888;
+  margin: 2px 0;
+}
+
+.summary-card h2 {
+  font-size: 1.2rem;
+  margin: 5px 0;
+  color: var(--primary);
+}
+
+.highlight-card {
+  background: #269930;
+  border: 1px solid var(--accent);
+}
+
+.highlight-card h2 {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* --- 5. TABLES & DIRECTORY --- */
+.card {
+  background: rgb(17, 1, 44);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+th {
+  text-align: left;
+  padding: 12px;
+  background: #400885;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* --- 6. UTILITIES & RESPONSIVE --- */
+.badge {
+  background: var(--primary);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.btn-logout {
+  margin-top: auto;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    padding: 1rem;
+  }
+  .summary-grid-three {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ... Keep existing styles ... */
+
+/* Super Admin Navigation Styling */
+.super-admin-only a {
+  color: #ffd700 !important; /* Gold color to signify highest authority */
+}
+
+/* Role Badges */
+.role-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.role-member {
+  background: #e2e8f0;
+  color: #475569;
+}
+.role-admin {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.role-super-admin {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Management Table Select */
+#user-role-table select {
+  padding: 5px;
+  font-size: 0.85rem;
+  width: auto;
+}
+
+.list-box {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-top: 15px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+#announcement-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.announcement-item {
+  transition: background 0.3s;
+}
+
+.announcement-item:hover {
+  background: #fcfcfc;
+}
+
+.announcement-item h4 {
+  font-weight: 600;
+}
+
+.input-stack textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  resize: vertical;
+}
+/* Sidebar Link Styling */
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.nav-links li {
+  margin-bottom: 8px;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  color: rgba(255, 255, 255, 0.8); /* Soft white */
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Icons spacing */
+.nav-links a i {
+  margin-right: 12px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Hover Effect */
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transform: translateX(5px);
+}
+
+/* Special Styling for the Gold Toggle Button (Personal View) */
+#btn-toggle-view {
+  color: #ffca28 !important; /* Keep it gold */
+  border: 1px solid rgba(255, 202, 40, 0.3);
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+#btn-toggle-view:hover {
+  background: rgba(255, 202, 40, 0.1);
+  border-color: #ffca28;
+}
+
+/* Logout Button Enhancement */
+.logout-container {
+  margin-top: auto; /* Pushes logout to bottom if flexbox is used */
+  padding-top: 20px;
+}
+
+#btn-logout,
+.btn-logout {
+  background: rgba(211, 47, 47, 0.2);
+  color: #ff8a80;
+  border: 1px solid rgba(211, 47, 47, 0.4);
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+#btn-logout:hover {
+  background: #d32f2f;
+  color: white;
+}
+/* Ensure the logo scales correctly in both sidebar and login card */
+.sidebar-logo,
+.brand-container img {
+  width: 50px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px auto; /* Centers it in the login card */
+}
+
+/* Specific fix for the logo in the login section */
+#login-section .brand-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.grid-2-cols {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.btn-danger-small {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-danger-small:hover {
+  background: #d32f2f;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .grid-2-cols {
+    grid-template-columns: 1fr;
+  }
+}
+.grid-2-cols {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.btn-danger-small {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-danger-small:hover {
+  background: #d32f2f;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .grid-2-cols {
+    grid-template-columns: 1fr;
+  }
+}

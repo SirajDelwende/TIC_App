@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AFIF | Professional Investment Fund</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div id="auth-overlay" class="auth-container">
+        <div id="login-section" class="auth-card">
+          <img src="AFIF logo.png" class="sidebar-logo" />
+          <h2 class="brand-text">AFIF Login</h2>
+          <div class="input-group">
+            <input type="email" id="login-email" placeholder="Email Address" />
+            <input type="password" id="login-password" placeholder="Password" />
+          </div>
+          <button id="btn-login" class="btn-primary">Sign In</button>
+          <p class="toggle-text">
+            Need an account? <span onclick="toggleForms()">Sign Up</span>
+          </p>
+        </div>
+
+        <div id="signup-section" class="auth-card hidden">
+          <h2 class="brand-text">Create Account</h2>
+          <div class="input-group">
+            <input type="text" id="signup-name" placeholder="Full Name" />
+            <input type="email" id="signup-email" placeholder="Email" />
+            <input
+              type="password"
+              id="signup-password"
+              placeholder="Password" />
+          </div>
+          <button id="btn-signup" class="btn-primary">Register</button>
+          <p class="toggle-text">
+            Have an account? <span onclick="toggleForms()">Login</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="app-shell" class="app-layout hidden">
+        <nav class="sidebar">
+          <img src="AFIF logo.png" class="sidebar-logo" />
+          <ul class="nav-links">
+            <li>
+              <a href="#" id="btn-view-dashboard"
+                ><i class="fas fa-home"></i> Dashboard</a
+              >
+            </li>
+            <li class="admin-only hidden">
+              <a href="#" id="btn-toggle-view" style="color: #ffca28"
+                ><i class="fas fa-user-circle"></i>
+                <span id="toggle-text">Personal View</span></a
+              >
+            </li>
+            <li class="admin-only hidden">
+              <a href="#" id="btn-view-directory"
+                ><i class="fas fa-users"></i> Member Directory</a
+              >
+            </li>
+            <li class="super-admin-only hidden">
+              <a href="#" id="btn-view-settings"
+                ><i class="fas fa-cogs"></i> System Settings</a
+              >
+            </li>
+          </ul>
+          <div class="sidebar-footer">
+            <button onclick="logout()" class="btn-logout">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+          </div>
+        </nav>
+
+        <main class="main-content">
+          <header class="top-bar">
+            <h2 id="page-title">Dashboard</h2>
+            <div class="user-profile">
+              <span id="user-display-name">User</span>
+            </div>
+          </header>
+
+          <div id="member-dashboard" class="view-panel hidden">
+            <div class="summary-grid-three">
+              <div class="summary-card">
+                <small>Net Worth</small>
+                <h2 id="member-grand-total">GHS 0.00</h2>
+              </div>
+              <div class="summary-card">
+                <small>My Contribution</small>
+                <h2 id="total-balance">GHS 0.00</h2>
+              </div>
+              <div class="summary-card highlight-card">
+                <small>Estimated Value</small>
+                <h2 id="share-value">GHS 0.00</h2>
+              </div>
+            </div>
+            <div class="card" style="margin-top: 20px">
+              <div class="flex-between">
+                <h3>My Transactions</h3>
+                <button id="btn-download-statement" class="btn-primary-small">
+                  Download PDF
+                </button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Ref</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="member-txn-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="admin-section" class="view-panel hidden">
+            <div class="summary-grid-three">
+              <div class="summary-card">
+                <small>Available</small>
+                <h2 id="admin-available-funds">GHS 0.00</h2>
+              </div>
+              <div class="summary-card">
+                <small>Active</small>
+                <h2 id="admin-active-value">GHS 0.00</h2>
+              </div>
+              <div class="summary-card highlight-card">
+                <small>Total</small>
+                <h2 id="admin-grand-total">GHS 0.00</h2>
+              </div>
+            </div>
+
+            <div class="card admin-module" style="margin-top: 20px">
+              <h3><i class="fas fa-edit"></i> Investment Manager</h3>
+              <div class="admin-input-row">
+                <input type="text" id="inv-name" placeholder="Name" />
+                <input type="number" id="inv-amount" placeholder="Principal" />
+                <input type="number" id="inv-returns" placeholder="Returns" />
+                <select id="inv-status">
+                  <option value="Active">Active</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <button id="btn-save-inv" class="btn-primary">Save</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px">
+              <h3>Active Portfolio</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Principal</th>
+                    <th>Returns</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-investment-body"></tbody>
+              </table>
+            </div>
+
+            <div class="card" style="margin-top: 20px">
+              <button id="btn-generate-report" class="btn-primary">
+                Run 30-Day Report
+              </button>
+              <div id="report-display" class="hidden" style="margin-top: 10px">
+                <p>
+                  New Contrib: <span id="report-new-contrib"></span> | Profits:
+                  <span id="report-new-profits"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="directory-section" class="view-panel hidden">
+            <div class="card admin-module">
+              <h3><i class="fas fa-plus"></i> Record Manual Contribution</h3>
+              <div class="admin-input-row">
+                <select id="member-select">
+                  <option value="">Select Member</option>
+                </select>
+                <input type="number" id="cont-amount" placeholder="Amount" />
+                <button id="btn-record-cont" class="btn-primary">Save</button>
+              </div>
+            </div>
+            <div class="card" style="margin-top: 20px">
+              <h3>Member Directory</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Total</th>
+                    <th>Share %</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody id="member-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="super-admin-section" class="view-panel hidden">
+            <div class="card">
+              <h3>User Roles</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Update</th>
+                  </tr>
+                </thead>
+                <tbody id="user-role-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
